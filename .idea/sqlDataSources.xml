@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DdlMappings">
+    <mapping uuid="458211a9-4b4f-48fb-bc1d-2a41c73cb5fd" name="hiv_monitor Mapping">
+      <data-sources db="1caa1f99-e9e2-4c06-a84e-3a932e8c2124" />
+    </mapping>
+  </component>
+</project>
