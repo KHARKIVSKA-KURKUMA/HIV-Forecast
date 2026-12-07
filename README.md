@@ -1,133 +1,196 @@
-
-# HIV/AIDS Analytical Dashboard
+# HIV Incidence Forecasting in Ukraine
 
 ## Overview
 
-The HIV/AIDS Analytical Dashboard is a web-based information system
-designed to support the analysis and visualization of HIV/AIDS
-epidemiological data in Ukraine.
+HIV-Forecast is a Python-based analytical application designed
+for short-term forecasting of monthly new HIV cases across
+the regions of Ukraine.
 
-The project aims to facilitate the monitoring of epidemiological
-indicators and support data-driven public health analysis.
+The project applies statistical time series forecasting methods
+to regional epidemiological data and provides an interactive
+interface for model comparison and forecast visualization.
+
+## Live Application
+
+[Open HIV Forecast](https://hiv-forecast-ukraine.streamlit.app/)
+
+## Features
+
+- Regional HIV incidence analysis.
+- Interactive selection of Ukrainian regions.
+- Monthly forecasting with a horizon of 1–6 months.
+- Manual and automatic forecasting model selection.
+- Comparison of forecasting accuracy.
+- Historical and predicted data visualization.
+- Missing observations handling.
+- CSV export of forecasting results.
+
+## Forecasting Models
+
+| Model        | Description                                               |
+| ------------ | --------------------------------------------------------- |
+| Naive        | Non-seasonal baseline using the last observed value       |
+| Holt         | Exponential smoothing with a damped trend                 |
+| Holt-Winters | Exponential smoothing with trend and additive seasonality |
+| SARIMA       | Seasonal autoregressive integrated moving average         |
+
+The Naive model is used as a baseline for evaluating
+more complex forecasting methods.
+
+Seasonal models use a seasonal period of 12 months.
+
+## Model Evaluation
+
+Forecasting models are evaluated using expanding-window
+one-step-ahead validation.
+
+The following accuracy metrics are calculated:
+
+- MAE — Mean Absolute Error.
+- RMSE — Root Mean Squared Error.
+- sMAPE — Symmetric Mean Absolute Percentage Error.
+
+Automatic model selection is based on the lowest MAE.
 
 ## Technology Stack
 
-- React 18
-- Vite
-- JavaScript
-- Material UI
-- React Router
-- Recharts
-- React Simple Maps
-- Styled Components
-- GitHub Pages
+- Python
+- Streamlit
+- Pandas
+- NumPy
+- Matplotlib
+- Statsmodels
+- SQLite
+- Streamlit Community Cloud
 
-## Project Structure
+## Main Project Components
 
 ```text
-HIV-AIDS-dashboard/
-├── .github/workflows/
+HIV-Forecast/
+├── EDA/
+├── bd/
+│   └── hiv_monitor.db
 ├── data/
-├── public/
-├── src/
-├── index.html
-├── package.json
-├── package-lock.json
-├── vite.config.js
+├── service/
+├── sources/
+├── app.py
+├── hiv_forecast_experiment.py
+├── main.py
+├── population.py
+├── population_etl.py
+├── quality_analysis.py
+├── spatial_temporal_analysis.py
+├── visualize_forecasts.py
+├── requirements.txt
 └── README.md
 ```
 
 ## Installation
 
-Prerequisites:
-
-- Node.js
-- npm
-- Git
-
 Clone the repository:
 
 ```bash
-git clone https://github.com/KHARKIVSKA-KURKUMA/HIV-AIDS-dashboard.git
-cd HIV-AIDS-dashboard
+git clone https://github.com/KHARKIVSKA-KURKUMA/HIV-Forecast.git
+cd HIV-Forecast
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate the virtual environment.
+
+Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Linux or macOS:
+
+```bash
+source .venv/bin/activate
 ```
 
 Install dependencies:
 
 ```bash
-npm ci
+python -m pip install -r requirements.txt
 ```
 
-## Running Locally
-
-Start the development server:
+## Running the Application
 
 ```bash
-npm start
+python -m streamlit run app.py
 ```
 
-## Production Build
+The application will be available at:
 
-```bash
-npm run build
+http://localhost:8501
+
+## Database
+
+The application uses a SQLite database located at:
+
+```text
+bd/hiv_monitor.db
 ```
 
-Preview the production build:
+Monthly regional observations are retrieved from the
+monitoring_data table.
 
-```bash
-npm run preview
-```
+The forecasting module uses the following indicators:
 
-## Forecasting Module
+- Disease group: HIV.
+- Indicator: new cases.
+- Period type: month.
+- Geographic level: regional.
 
-The forecasting module is developed as an independent Python
-application using Streamlit.
+Missing observations are handled using time-based interpolation.
 
-Available forecasting models:
+## User Guide
 
-- Naive (non-seasonal)
-- Holt
-- Holt-Winters
-- SARIMA
+1. Open the Streamlit application.
+2. Select a region in the sidebar.
+3. Set the forecasting horizon from 1 to 6 months.
+4. Select a forecasting model or Automatic selection.
+5. Click Generate forecast.
+6. Review the forecasting accuracy metrics.
+7. Explore historical and predicted values.
+8. Compare the available forecasting models.
+9. Download the forecast as a CSV file.
 
-Model evaluation metrics:
+## System Integration
 
-- MAE
-- RMSE
-- sMAPE
+The forecasting application is developed as an independent
+Python module intended for integration into the HIV/AIDS
+Analytical Dashboard.
 
-The forecasting horizon ranges from 1 to 6 months.
+The React frontend and Python forecasting application
+are maintained in separate repositories.
 
-The module supports automatic model selection based on MAE
-and CSV export of forecast results.
+Main dashboard:
 
-Integration into the React dashboard is planned.
-
-[Forecasting application](https://hiv-forecast-ukraine.streamlit.app/)
-
-[Forecasting repository](https://github.com/KHARKIVSKA-KURKUMA/HIV-Forecast)
-
-## System Architecture
-
-The system consists of two independent applications:
-
-- React frontend hosted on GitHub Pages.
-- Python forecasting module hosted on Streamlit Community Cloud.
-
-The forecasting module uses SQLite for data storage.
+https://github.com/KHARKIVSKA-KURKUMA/HIV-AIDS-dashboard
 
 ## Deployment
 
-The React application is hosted on GitHub Pages.
+The forecasting application is deployed using
+Streamlit Community Cloud.
 
-[Open HIV/AIDS Analytical Dashboard](https://kharkivska-kurkuma.github.io/HIV-AIDS-dashboard/)
+Entry point: app.py
+
+Dependencies: requirements.txt
 
 ## Limitations
 
-Forecasting results depend on the availability, completeness
-and quality of historical data.
+- Forecast accuracy depends on historical data quality.
+- Missing observations may affect forecasting results.
+- Short time series may reduce seasonal model reliability.
+- Historical patterns may not reflect future epidemiological changes.
+- Forecasting results are statistical estimates rather than
+  guaranteed future outcomes.
 
-Statistical forecasts represent estimated future values
-and should not be interpreted as guaranteed outcomes.
-
-The system is intended for analytical and research purposes.
+The application is intended for analytical and research purposes.
