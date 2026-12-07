@@ -1,6 +1,6 @@
 from sources.gov.data_gov_ua import load_raw_data
 from sources.gov.transform_gov import transform_hiv_regions
-from etl import load_data_to_db
+from bd.etl import load_data_to_db
 
 raw_df, meta = load_raw_data()
 

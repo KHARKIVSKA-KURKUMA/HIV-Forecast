@@ -1,5 +1,10 @@
 import sqlite3
 import pandas as pd
+import os
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DB_PATH = os.path.join(BASE_DIR, "bd", "hiv_monitor.db")
+
 
 
 def get_or_create_source(cursor, name, url=None, description=None, fmt=None):
@@ -25,7 +30,9 @@ def load_data_to_db(
     source_description=None,
     source_format=None
 ):
-    conn = sqlite3.connect(db_name)
+
+
+    conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
 
     source_id = get_or_create_source(

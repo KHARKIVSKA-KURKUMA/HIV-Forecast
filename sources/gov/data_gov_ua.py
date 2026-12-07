@@ -15,7 +15,6 @@ def safe_request(url, timeout=60, retries=5):
 
             response = requests.get(url, timeout=timeout)
 
-            # 🔥 важливо: перевірка тут, всередині retry
             response.raise_for_status()
 
             return response

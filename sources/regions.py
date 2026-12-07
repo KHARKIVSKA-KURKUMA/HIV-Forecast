@@ -45,3 +45,20 @@ def normalize_region(name_or_code):
             return data["code"], data["name"]
 
     return "00", str(name_or_code)
+
+def normalize_region_pop(name_or_code):
+    if not name_or_code:
+        return None, None
+
+    value = str(name_or_code).strip().lower()
+
+    if value[:2].isdigit():
+        region = UKRAINE_REGIONS.get(value[:2])
+        if region:
+            return region["code"], region["name"]
+
+    for code, data in UKRAINE_REGIONS.items():
+        if value == data["name"].lower() or value in data["alt_names"]:
+            return data["code"], data["name"]
+
+    return None, None
