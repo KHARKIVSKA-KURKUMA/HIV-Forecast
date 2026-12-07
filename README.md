@@ -63,28 +63,6 @@ Automatic model selection is based on the lowest MAE.
 - SQLite
 - Streamlit Community Cloud
 
-## Main Project Components
-
-```text
-HIV-Forecast/
-├── EDA/
-├── bd/
-│   └── hiv_monitor.db
-├── data/
-├── service/
-├── sources/
-├── app.py
-├── hiv_forecast_experiment.py
-├── main.py
-├── population.py
-├── population_etl.py
-├── quality_analysis.py
-├── spatial_temporal_analysis.py
-├── visualize_forecasts.py
-├── requirements.txt
-└── README.md
-```
-
 ## Installation
 
 Clone the repository:
